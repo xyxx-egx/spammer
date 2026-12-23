@@ -211,7 +211,11 @@ pkg upgrade python-pip
 | `GCM tag mismatch` | file korup / kunci salah | restore backup kunci, cek `make verify` |
 | `Permission denied` | skrip belum executable | `chmod +x bootstrap.sh` |
 
-
+### TESTIMONI 
+<p align="center">
+  <img src="assets/foto1.png" alt="Screenshot 1" width="48%">
+  <img src="assets/foto2.png" alt="Screenshot 2" width="48%">
+</p>
 
 <div align="center">
 
