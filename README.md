@@ -13,7 +13,7 @@ $$    $$/ $$ |      $$ |  $$ |$$ | $/  $$ |$$ | $/  $$ |$$       |$$ |  $$ |
  $$$$$$/  $$/       $$/   $$/ $$/      $$/ $$/      $$/ $$$$$$$$/ $$/   $$/ 
 ```
 
-**Nama Project** — satu baris deskripsi singkat.
+**SPAMMER** — spammer wa otp.
 
 [![Python](https://img.shields.io/badge/Python-3.14-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Encrypted](https://img.shields.io/badge/Encryption-AES--256--GCM-2ECC71?style=for-the-badge&logo=letsencrypt&logoColor=white)](#-encryption)
@@ -23,12 +23,6 @@ $$    $$/ $$ |      $$ |  $$ |$$ | $/  $$ |$$ | $/  $$ |$$       |$$ |  $$ |
 </div>
 
 ---
-
-## Tentang
-
-Jelaskan 2–3 kalimat: apa yang dilakukan tool ini, untuk siapa, masalah apa yang diselesaikan.
-
-> **Scope of Use** — tool ini dirancang untuk dijalankan **hanya pada sistem yang kamu miliki atau punya izin tertulis**.
 
 ---
 
@@ -204,10 +198,10 @@ $ make run
 ### Langkah
 
 ```bash
-git clone https://github.com/<user>/<repo>.git
-cd <repo>
+git clone https://github.com/xyxx-egx/spammer
+cd spammer
 make install
-make keygen
+make run
 ```
 
 ### Termux
@@ -245,19 +239,10 @@ pkg upgrade python-pip
 ## Struktur Project
 
 ```text
-.
+
 ├── Makefile
-├── bootstrap.sh
-├── src/
-│   ├── __init__.py
-│   ├── main.py            # entry point
-│   ├── crypto.py          # AES-256-GCM + KDF
-│   ├── keygen.py          # generate & rotasi kunci
-│   └── utils.py
-├── tests/
-│   └── test_crypto.py
-├── .env.example
-├── .gitignore             # *.key, *.enc, .env
+├── boostrap.sh
+├── spammer.pyc            
 └── README.md
 ```
 
@@ -272,13 +257,7 @@ pkg upgrade python-pip
 | `GCM tag mismatch` | file korup / kunci salah | restore backup kunci, cek `make verify` |
 | `Permission denied` | skrip belum executable | `chmod +x bootstrap.sh` |
 
----
 
-## Legal
-
-Tool ini disediakan **apa adanya** tanpa jaminan apa pun. Pengguna bertanggung jawab penuh atas kepatuhan hukum setempat, izin akses ke sistem yang diuji, dan tidak menggunakan tool untuk aktivitas yang merugikan pihak lain. Lihat `LICENSE`.
-
----
 
 <div align="center">
 
