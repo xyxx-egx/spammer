@@ -84,28 +84,7 @@ Project ini menyertakan modul enkripsi untuk melindungi data sensitif (token, kr
 | **Key derivation** | PBKDF2-HMAC-SHA256 / Argon2id | Dari passphrase ke kunci enkripsi |
 | **Integrity** | HMAC-SHA256 | Verifikasi integritas payload |
 
-### Cara pakai
 
-```bash
-# Generate kunci baru (AES-256)
-make keygen
-
-# Enkripsi file konfigurasi
-make encrypt FILE=.env
-
-# Dekripsi
-make decrypt FILE=.env.enc
-
-# Rotasi kunci
-make rekey
-```
-
-Atau via CLI langsung:
-
-```bash
-python3 -m src.crypto encrypt --in secret.txt --out secret.txt.enc
-python3 -m src.crypto decrypt --in secret.txt.enc --out secret.txt
-```
 
 ### Format file terenkripsi
 
@@ -129,18 +108,7 @@ ENV1|<base64-salt>|<base64-nonce>|<base64-ciphertext>|<base64-tag>
 
 > ⚠️ **Jangan pernah** commit file `.key`, `.env`, atau `*.enc` berisi data asli ke repository publik.
 
-### Rotasi & backup
 
-```bash
-# Backup kunci sebelum rotasi
-cp ~/.config/<app>/key ~/.config/<app>/key.bak
-
-# Rotasi (dekripsi ulang semua file dengan kunci baru)
-make rekey
-
-# Verifikasi integritas
-make verify
-```
 
 ### Threat model singkat
 
@@ -183,7 +151,6 @@ $ make run
 
 ---
 
-## Instalasi
 
 ### Prasyarat
 
