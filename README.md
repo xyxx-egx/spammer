@@ -98,18 +98,6 @@ ENV1|<base64-salt>|<base64-nonce>|<base64-ciphertext>|<base64-tag>
  └─────────────────────────────────────────────────────── magic + version
 ```
 
-### Key management
-
-| Lokasi | Isi | Catatan |
-|---|---|---|
-| `~/.config/<app>/key` | Master key (32 byte, hex) | `chmod 600` wajib |
-| `~/.config/<app>/key.bak` | Backup | Simpan di tempat terpisah |
-| `.env` | Passphrase (opsional) | **Jangan** commit ke git |
-
-> ⚠️ **Jangan pernah** commit file `.key`, `.env`, atau `*.enc` berisi data asli ke repository publik.
-
-
-
 ### Threat model singkat
 
 | Dilindungi | Tidak dilindungi |
@@ -220,7 +208,6 @@ pkg upgrade python-pip
 | Masalah | Penyebab | Solusi |
 |---|---|---|
 | `Python 3.14 required` | versi mismatch | pasang Python 3.14 atau `PY_VERSION=3.12 make run` |
-| `key not found` | belum `make keygen` | jalankan `make keygen` |
 | `GCM tag mismatch` | file korup / kunci salah | restore backup kunci, cek `make verify` |
 | `Permission denied` | skrip belum executable | `chmod +x bootstrap.sh` |
 
